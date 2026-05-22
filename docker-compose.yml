@@ -1,0 +1,21 @@
+version: '5.23'
+services:
+  neo4j:    
+    image: neo4j:latest  # using latest official image
+    container_name: neo4j-api-523 # container name
+    volumes:
+      - ./docker-neo4j-523-data:/data
+      - ./docker-neo4j-523-plugins:/plugins
+    environment:
+      - NEO4J_AUTH=neo4j/KnowledgeGraph_llm # user name / password
+      - NEO4J_apoc_import_file_enabled=true
+      - NEO4J_apoc_import_file_use__neo4j__config=true
+      - NEO4J_apoc_export_file_enabled=true
+      - NEO4J_server_bolt_address=0.0.0.0:7687
+      - NEO4J_server_config_strict__validation_enabled=false #If you are unsure about the correct setup, you can temporarily disable strict configuration validation.
+      - NEO4J_PLUGINS=["apoc"]
+      - NEO4J_dbms_security_procedures_unrestricted=apoc.* #Enable APOC procedures.
+      - NEO4J_dbms_security_procedures_allowlist=apoc.* #Enable APOC procedures.
+    ports:
+      - 7687:7687
+      - 7474:7474
